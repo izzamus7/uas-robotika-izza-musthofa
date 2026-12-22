@@ -1,0 +1,119 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.4063598919941481 0.17439867970410097 0.8969151234626221 2.406700856761141
+  position 0.987826951901752 -2.125792358671677 2.7712486723889675
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2 2
+  floorTileSize 2 2
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "texture/track_project3_v2.png"
+      ]
+    }
+    roughness 1
+    metalness 0
+  }
+}
+E-puck {
+  translation -0.5 -0.65 0
+  controller "P3"
+  groundSensorsSlot [
+    Group {
+      children [
+        DistanceSensor {
+          translation 0.035 0.05 0.01
+          rotation 0 1 0 1.5708
+          name "line0"
+          lookupTable [
+            0 1000 0
+            0.05 0 0
+          ]
+          type "infra-red"
+        }
+        DistanceSensor {
+          translation 0.035 0.025 0.01
+          rotation 0 1 0 1.5708
+          name "line1"
+          lookupTable [
+            0 1000 0
+            0.05 0 0
+          ]
+          type "infra-red"
+        }
+        DistanceSensor {
+          translation 0.035 0 0.01
+          rotation 0 1 0 1.5708
+          name "line2"
+          lookupTable [
+            0 1000 0
+            0.05 0 0
+          ]
+          type "infra-red"
+        }
+        DistanceSensor {
+          translation 0.035 -0.025 0.01
+          rotation 0 1 0 1.5708
+          name "line3"
+          lookupTable [
+            0 1000 0
+            0.05 0 0
+          ]
+          type "infra-red"
+        }
+        DistanceSensor {
+          translation 0.035 -0.05 0.01
+          rotation 0 1 0 1.5708
+          name "line4"
+          lookupTable [
+            0 1000 0
+            0.05 0 0
+          ]
+          type "infra-red"
+        }
+      ]
+    }
+  ]
+}
+Solid {
+  translation -0.5 -0.76 0.002
+  rotation 0 0.7071067811865475 0.7071067811865475 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.8 0
+      }
+      geometry Box {
+        size 0.2 0.06 0.002
+      }
+    }
+  ]
+  name "start"
+}
+Solid {
+  translation -0.12 0.76 0.002
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+      }
+      geometry Box {
+        size 0.17 0.07 0.002
+      }
+    }
+  ]
+  name "finish"
+}

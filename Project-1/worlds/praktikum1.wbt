@@ -1,0 +1,104 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5214510285864502 0.526692214417535 0.6713301244976918 1.9498759826635435
+  position -0.006879812953221821 -1.1469425437752232 4.577931304388846
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2 2
+}
+E-puck {
+  hidden position_0_0 878.0977196377254
+  hidden position_0_1 1775.8139420655139
+  hidden rotation_1 0 -0.9999999999999999 0 1.5482233674167165
+  hidden rotation_2 0 1 0 3.95568544087047
+  translation -0.8 -0.8 0
+  rotation -0.0007600491414469722 0.007589338576664965 -0.9999709117095713 -0.19974840599971078
+  controller "P1"
+  supervisor TRUE
+  turretSlot [
+    DistanceSensor {
+      translation 0.045 0 0.02
+      name "ds_front"
+      lookupTable [
+        0 1000 0
+        0.3 0 0
+      ]
+    }
+    DistanceSensor {
+      translation 0.04 0.02 0.02
+      rotation 0 0 1 0.7
+      name "ds_left"
+      lookupTable [
+        0 1000 0
+        0.3 0 0
+      ]
+    }
+    DistanceSensor {
+      translation 0.04 -0.02 0.02
+      rotation 0 0 1 -0.7
+      name "ds_right"
+      lookupTable [
+        0 1000 0
+        0.3 0 0
+      ]
+    }
+  ]
+}
+WoodenBox {
+  translation -0.4 -0.45 0.1
+  rotation -0.6553855364152325 -0.7373087284671365 -0.1638463841038081 0
+  name "rintangan 1"
+  size 0.2 0.2 0.2
+}
+WoodenBox {
+  translation 0.35 0.45 0.075
+  rotation 0.37152142470399263 0.47767040319084775 0.7961173386514129 0
+  name "rintangan 3"
+  size 0.15 0.35 0.15
+}
+WoodenBox {
+  translation 0 0 0.1
+  rotation 0 0 1 1
+  name "rintangan 2"
+  size 0.5 0.1 0.2
+}
+WoodenBox {
+  translation -0.5 0.3 0.125
+  rotation 0 0 1 1
+  name "rintangan 4"
+  size 0.25 0.25 0.25
+}
+WoodenBox {
+  translation 0.5 -0.2 0.1
+  rotation 0 0 1 1
+  name "rintangan 5"
+  size 0.1 0.4 0.2
+}
+Solid {
+  translation 0.8 0.8 0.001
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+      }
+      geometry Cylinder {
+        height 0.002
+        radius 0.12
+      }
+    }
+  ]
+  name "goal"
+}
